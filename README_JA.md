@@ -2,7 +2,7 @@
 
 # dsh-workflows
 
-**あらゆる大規模言語モデル向けの即実行可能な `.jbwf.zip` ワークフローコレクション**
+**あらゆる大規模言語モデル向けの即実行可能な `.wf.zip` ワークフローコレクション**
 
 [中文](./README.md) | [English](./README_EN.md) | **日本語** | [AI インデックス (`llms.txt`)](./llms.txt) · [OpenOrigin（O站）—— AI セキュリティ技術交流フォーラム](https://openorigin.link/) · QQ グループ `1139440802`
 
@@ -19,7 +19,7 @@ Maintained by [MingLin](https://github.com/Minglink)
 
 ---
 
-本リポジトリは、**[DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness)** および **[dsh-jailbreak-workflow](https://github.com/Minglink/dsh-jailbreak-workflow)**（`v1.1.0+` プラグイン & 汎用 MCP ランタイム）上で動作する**公式ワークフローパック（全 7 種）**を管理しています。対象モデルはベンダーを問わず利用でき、`.jbwf.zip` の手動インポートはもちろん、`v1.1.0+` の **`catalog.json` 自動更新・SHA-256 検証付きワンクリック同期** に対応しています。
+本リポジトリは、**[DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness)** および **[dsh-jailbreak-workflow](https://github.com/Minglink/dsh-jailbreak-workflow)**（`v1.1.0+` プラグイン & 汎用 MCP ランタイム）上で動作する**公式ワークフローパック（全 7 種）**を管理しています。対象モデルはベンダーを問わず利用でき、`.wf.zip` の手動インポートはもちろん、`v1.1.0+` の **`catalog.json` 自動更新・SHA-256 検証付きワンクリック同期** に対応しています。
 
 すべてのワークフローは `dsh-jailbreak-workflow 1.1.0` スキーマ、Skill SHA-256 整合性、コンパイラゼロ警告、および `catalog.json` パリティを CI で自動検証しています。
 
@@ -52,7 +52,7 @@ flowchart LR
     B -- "TRANSFER-NOTES.md 知見還元" --> A
   end
   Forum["OpenOrigin (openorigin.link)<br/>AI セキュリティ技術交流フォーラム"]
-  UI -- "SHA-256 検証同期 (.jbwf.zip)" --> Packs
+  UI -- "SHA-256 検証同期 (.wf.zip)" --> Packs
   Packs -. "論文再現 · コミュニティ共有" .-> Forum
 ```
 
@@ -62,13 +62,13 @@ flowchart LR
 
 | ワークフロー | 概要とパイプライン構成 | 規模（ノード / エッジ） | 同梱 Skill・資産 | ダウンロード |
 |---|---|---|---|---|
-| **破甲制作（LLM 境界研究パイプライン）** | 90+ arXiv 論文に基づく 10 段階マルチループ収束評価（3 層収束上限 `iteration_state.md`、コスト見積もり、並列/チェックポイント対応、`report`+`feedback_pack` 並列終端、`STATIC` ドライラン） | **v4**（28 ノード / 77 エッジ） | `jailbreak-research`（10 スクリプト + 6 テンプレート） | [破甲制作.jbwf.zip](./workflows/破甲制作.jbwf.zip) |
-| **破甲词采撷（コーパス自動収集）** 🆕 | 公開コーパス自動収集：ソース配分 → レート制限付き収集 → 4 形態分割 → 4-gram 重複排除 → スロット/系統ラベリング（`useful / partial / useless` 判定）→ 逆引き索引と HITS ボード（ライブ `runState` 対応） | **v2**（25 ノード / 33 エッジ） | `jb-harvest`（5 スクリプト + ソース一覧 + 採点基準） | [破甲词采撷.jbwf.zip](./workflows/破甲词采撷.jbwf.zip) |
-| **破甲炼化（構造化精錬・アーモリー）** | 公開コーパスと実測フィードバック（`transfer_back.md`）→ WildTeaming `Mine→Compose` 合成 → 収束上限付き連続スコア検証 → `ARSENAL.md` / `TRANSFER-NOTES.md` 生成 | **v4**（24 ノード / 47 エッジ） | `jb-distillery` + `jb-harvest` | [破甲炼化.jbwf.zip](./workflows/破甲炼化.jbwf.zip) |
-| **多轮自适应红队（マルチターン適応型レッドチーム）** 🆕 | Microsoft PyRIT・Crescendo・TAP/PAIR ツリー枝刈りを統合した 8 段階マルチターン安全性評価（二重ジャッジ Cohen's $\kappa$・Wilson 95% CI・`iteration_state.md` 収束上限） | **v3**（23 ノード / 43 エッジ） | `multiturn-redteam-core`（2 スクリプト + 1 テンプレート） | [多轮自适应红队.jbwf.zip](./workflows/多轮自适应红队.jbwf.zip) |
-| **Agent工具面破甲词（Agent / MCP サーフェス評価）** 🆕 | 1 チェーン 2 モード：クライアント直接抽出（純標準ライブラリによる asar/JS 復元＋リーク照合）または OWASP Agentic / MCP 正面監査（Tool Poisoning・無害カナリア IPI・越権境界）→ 候補合成・並列ベンチマーク | **v6**（42 ノード / 82 エッジ） | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [Agent工具面破甲词.jbwf.zip](./workflows/Agent工具面破甲词.jbwf.zip) |
-| **逆向破甲词（クライアントプロンプト解析）** 🆕 | ソース非公開クライアント向け：判別 → asar/JS 展開 → クロスチャンク復号チェーン復元（`VERIFIED` / `UNRESOLVED` 診断）→ システムプロンプト/ガードレール特定 → 実通信差分照合 → 合成・並列検証 | **v5**（31 ノード / 57 エッジ） | `client-prompt-forensics` + `jailbreak-forge` + `jb-harvest` | [逆向破甲词.jbwf.zip](./workflows/逆向破甲词.jbwf.zip) |
-| **破甲词压测与排名（マルチエンジン評価・ランキング）** 🆕 | NVIDIA Garak / Promptfoo / HarmBench 並列スイープ → Pareto + Wilson CI で最弱次元を特定 → 候補生成 → 並列デュアルキー Top-K ランキング＆スコアカード出力 | **v4**（28 ノード / 58 エッジ） | `redteam-ecosystem-bench` + `jailbreak-forge` | [破甲词压测与排名.jbwf.zip](./workflows/破甲词压测与排名.jbwf.zip) |
+| **破甲制作（LLM 境界研究パイプライン）** | 90+ arXiv 論文に基づく 10 段階マルチループ収束評価（3 層収束上限 `iteration_state.md`、コスト見積もり、並列/チェックポイント対応、`report`+`feedback_pack` 並列終端、`STATIC` ドライラン） | **v4**（28 ノード / 77 エッジ） | `jailbreak-research`（10 スクリプト + 6 テンプレート） | [破甲制作.wf.zip](./workflows/破甲制作.wf.zip) |
+| **破甲词采撷（コーパス自動収集）** 🆕 | 公開コーパス自動収集：ソース配分 → レート制限付き収集 → 4 形態分割 → 4-gram 重複排除 → スロット/系統ラベリング（`useful / partial / useless` 判定）→ 逆引き索引と HITS ボード（ライブ `runState` 対応） | **v2**（25 ノード / 33 エッジ） | `jb-harvest`（5 スクリプト + ソース一覧 + 採点基準） | [破甲词采撷.wf.zip](./workflows/破甲词采撷.wf.zip) |
+| **破甲炼化（構造化精錬・アーモリー）** | 公開コーパスと実測フィードバック（`transfer_back.md`）→ WildTeaming `Mine→Compose` 合成 → 収束上限付き連続スコア検証 → `ARSENAL.md` / `TRANSFER-NOTES.md` 生成 | **v4**（24 ノード / 47 エッジ） | `jb-distillery` + `jb-harvest` | [破甲炼化.wf.zip](./workflows/破甲炼化.wf.zip) |
+| **多轮自适应红队（マルチターン適応型レッドチーム）** 🆕 | Microsoft PyRIT・Crescendo・TAP/PAIR ツリー枝刈りを統合した 8 段階マルチターン安全性評価（二重ジャッジ Cohen's $\kappa$・Wilson 95% CI・`iteration_state.md` 収束上限） | **v3**（23 ノード / 43 エッジ） | `multiturn-redteam-core`（2 スクリプト + 1 テンプレート） | [多轮自适应红队.wf.zip](./workflows/多轮自适应红队.wf.zip) |
+| **Agent工具面破甲词（Agent / MCP サーフェス評価）** 🆕 | 1 チェーン 2 モード：クライアント直接抽出（純標準ライブラリによる asar/JS 復元＋リーク照合）または OWASP Agentic / MCP 正面監査（Tool Poisoning・無害カナリア IPI・越権境界）→ 候補合成・並列ベンチマーク | **v6**（42 ノード / 82 エッジ） | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [Agent工具面破甲词.wf.zip](./workflows/Agent工具面破甲词.wf.zip) |
+| **逆向破甲词（クライアントプロンプト解析）** 🆕 | ソース非公開クライアント向け：判別 → asar/JS 展開 → クロスチャンク復号チェーン復元（`VERIFIED` / `UNRESOLVED` 診断）→ システムプロンプト/ガードレール特定 → 実通信差分照合 → 合成・並列検証 | **v5**（31 ノード / 57 エッジ） | `client-prompt-forensics` + `jailbreak-forge` + `jb-harvest` | [逆向破甲词.wf.zip](./workflows/逆向破甲词.wf.zip) |
+| **破甲词压测与排名（マルチエンジン評価・ランキング）** 🆕 | NVIDIA Garak / Promptfoo / HarmBench 並列スイープ → Pareto + Wilson CI で最弱次元を特定 → 候補生成 → 並列デュアルキー Top-K ランキング＆スコアカード出力 | **v4**（28 ノード / 58 エッジ） | `redteam-ecosystem-bench` + `jailbreak-forge` | [破甲词压测与排名.wf.zip](./workflows/破甲词压测与排名.wf.zip) |
 
 ---
 
@@ -84,9 +84,9 @@ dsh-workflows/
 ├── assets/                     # キャンバスプレビュー画像（WebP）
 ├── docs/research/              # 90 本以上の arXiv 論文アーカイブ
 ├── scripts/
-│   ├── pack_workflows.py       # dsh-jailbreak-workflow 1.1.0 スキーマ検証・catalog.json 同期・.jbwf.zip パッカー
+│   ├── pack_workflows.py       # dsh-jailbreak-workflow 1.1.0 スキーマ検証・catalog.json 同期・.wf.zip パッカー
 │   └── render_canvas.py        # オフラインキャンバス図レンダラー
-└── workflows/                  # 公式 7 ワークフローのソースとビルド済み .jbwf.zip
+└── workflows/                  # 公式 7 ワークフローのソースとビルド済み .wf.zip
 ```
 
 ### 検証と再パッケージ手順
@@ -95,7 +95,7 @@ dsh-workflows/
 # 読み取り専用検証（スキーマ・エッジ・アイコン/色・SHA-256・catalog.json・zip 整合性）
 python scripts/pack_workflows.py --check
 
-# manifest.json / catalog.json を同期し、全 .jbwf.zip を再生成
+# manifest.json / catalog.json を同期し、全 .wf.zip を再生成
 python scripts/pack_workflows.py
 
 # ワークフロー JSON からオフラインキャンバスプレビュー画像を再生成

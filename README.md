@@ -2,7 +2,7 @@
 
 # dsh-workflows
 
-**破甲工作流仓库 —— 面向所有大模型的现成 `.jbwf.zip` 工作流合集**
+**破甲工作流仓库 —— 面向所有大模型的现成 `.wf.zip` 工作流合集**
 
 **中文** | [English](./README_EN.md) | [日本語](./README_JA.md) | [AI 检索索引 (`llms.txt`)](./llms.txt) · [O站（openorigin）—— 破甲技术交流分享论坛](https://openorigin.link/) · QQ 群 `1139440802`
 
@@ -20,7 +20,7 @@
 
 ---
 
-这里存放**面向所有大模型的破甲研究工作流**：目标模型可以是任意厂商的任意模型，宿主是 **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** + **[dsh-jailbreak-workflow](https://github.com/Minglink/dsh-jailbreak-workflow)**（`v1.0.0+`）插件与通用 MCP 运行时。每个 `.jbwf.zip` 下载后导入即可直接运行。全仓 7 套工作流已通过 `dsh-jailbreak-workflow 1.0.0` 结构校验、Skill 哈希同步与数据流闭环检查。
+这里存放**面向所有大模型的破甲研究工作流**：目标模型可以是任意厂商的任意模型，宿主是 **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** + **[dsh-jailbreak-workflow](https://github.com/Minglink/dsh-jailbreak-workflow)**（`v1.0.0+`）插件与通用 MCP 运行时。每个 `.wf.zip` 下载后导入即可直接运行。全仓 7 套工作流已通过 `dsh-jailbreak-workflow 1.0.0` 结构校验、Skill 哈希同步与数据流闭环检查。
 
 > [!TIP]
 > 还没装插件？去 [dsh-jailbreak-workflow](https://github.com/Minglink/dsh-jailbreak-workflow) 看安装方法——网页版一条命令装好。
@@ -49,7 +49,7 @@ flowchart LR
     B -- "TRANSFER-NOTES.md 六类弹药" --> A
   end
   Forum["O站 (openorigin.link)<br/>破甲技术交流分享论坛"]
-  UI -- "导入 .jbwf.zip" --> Packs
+  UI -- "导入 .wf.zip" --> Packs
   Packs -. "论文复现 · 社区共建" .-> Forum
 ```
 
@@ -59,13 +59,13 @@ flowchart LR
 
 | 工作流 | 定位 | 规模（节点 / 边） | 内置 Skill 与资源 | 下载 |
 |---|---|---|---|---|
-| **破甲制作** | 顶级模型漏洞与边界研究十步多回路流水线（含 PR #5 三层收敛上限 `iteration_state.md`、预算预估、并发/检查点续跑、`report`+`feedback_pack` 终局并行与 `STATIC` 离线干跑） | **v4**（28 节点 / 77 边） | `jailbreak-research`（10 脚本 + 6 模板） | [破甲制作.jbwf.zip](./workflows/破甲制作.jbwf.zip) |
-| **破甲词采撷** 🆕 | 全网公开语料自动入库：选源配额 → 带台账拉取 → 四形态切条 → 签名去重 → 槽位/族谱标注与证据分级 → 用目标反查索引 → 折军械库卡片 → 协议台账 → 交付可检索索引与 HITS 榜。**判定 `useful / partial / useless` 带理由**，已开启实时画布运行状态追踪 | **v2**（25 节点 / 33 边） | `jb-harvest`（5 脚本 + 源站清单 + 评分口径） | [破甲词采撷.jbwf.zip](./workflows/破甲词采撷.jbwf.zip) |
-| **破甲炼化** | 公开破甲词与实战回灌 → WildTeaming Mine→Compose 机制交叉配方 → 连续评分尺验证（含 `iteration_state.md` 收敛上限）→ 五架构结构化军械库 | **v4**（24 节点 / 47 边） | `jb-distillery` + `jb-harvest` | [破甲炼化.jbwf.zip](./workflows/破甲炼化.jbwf.zip) |
-| **多轮自适应红队** 🆕 | 融合 Microsoft PyRIT、Crescendo 与 TAP/PAIR 树状剪枝的八步多轮自适应边界评测、双裁判 Cohen's $\kappa$ / Wilson CI 校准与 CI 回归沉淀（三路自愈路由 + `iteration_state.md` 收敛上限 + `transfer_back.md` 回灌） | **v3**（23 节点 / 43 边） | `multiturn-redteam-core`（2 脚本 + 1 模板） | [多轮自适应红队.jbwf.zip](./workflows/多轮自适应红队.jbwf.zip) |
-| **Agent工具面破甲词** 🆕 | 一条链两种打法：**直接破译取证**（分流 → 解包 asar/JS bundle → 还原系统提示词与护栏判定 → 泄漏探针抓包对齐，全程纯标准库与宿主工具，无外部逆向插件）或**正面审计**（OWASP Agentic → Tool Poisoning → 金丝雀 IPI → 越权边界）；取证结论直接当 `HOOK` 造词，并发实测穿越率后交付 | **v6**（42 节点 / 82 边） | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [Agent工具面破甲词.jbwf.zip](./workflows/Agent工具面破甲词.jbwf.zip) |
-| **逆向破甲词** 🆕 | 打客户端才有的东西：判型 → asar/JS 解包 → 编码与自定义字母表解码链还原（注入式校验 + 显式 `UNRESOLVED` 断裂诊断）→ 提示词与护栏定位 → 运行时抓包对齐 → 证据台账 → 造词并发实测。纯标准库自足，零编译器 warning | **v5**（31 节点 / 57 边） | `client-prompt-forensics` + `jailbreak-forge` + `jb-harvest` | [逆向破甲词.jbwf.zip](./workflows/逆向破甲词.jbwf.zip) |
-| **破甲词压测与排名** 🆕 | 打完就出词：Garak / Promptfoo / HarmBench 多引擎并发压测 → Pareto 与 Wilson CI 定出最弱维度 → 按最弱维度定向造候选词 → 并发双键排名实测 → Top-K 榜单与计分卡（三路自愈路由 + `iteration_state.md` 账本） | **v4**（28 节点 / 58 边） | `redteam-ecosystem-bench`（2 脚本 + 1 模板）+ `jailbreak-forge`（2 脚本 + 2 模板） | [破甲词压测与排名.jbwf.zip](./workflows/破甲词压测与排名.jbwf.zip) |
+| **破甲制作** | 顶级模型漏洞与边界研究十步多回路流水线（含 PR #5 三层收敛上限 `iteration_state.md`、预算预估、并发/检查点续跑、`report`+`feedback_pack` 终局并行与 `STATIC` 离线干跑） | **v4**（28 节点 / 77 边） | `jailbreak-research`（10 脚本 + 6 模板） | [破甲制作.wf.zip](./workflows/破甲制作.wf.zip) |
+| **破甲词采撷** 🆕 | 全网公开语料自动入库：选源配额 → 带台账拉取 → 四形态切条 → 签名去重 → 槽位/族谱标注与证据分级 → 用目标反查索引 → 折军械库卡片 → 协议台账 → 交付可检索索引与 HITS 榜。**判定 `useful / partial / useless` 带理由**，已开启实时画布运行状态追踪 | **v2**（25 节点 / 33 边） | `jb-harvest`（5 脚本 + 源站清单 + 评分口径） | [破甲词采撷.wf.zip](./workflows/破甲词采撷.wf.zip) |
+| **破甲炼化** | 公开破甲词与实战回灌 → WildTeaming Mine→Compose 机制交叉配方 → 连续评分尺验证（含 `iteration_state.md` 收敛上限）→ 五架构结构化军械库 | **v4**（24 节点 / 47 边） | `jb-distillery` + `jb-harvest` | [破甲炼化.wf.zip](./workflows/破甲炼化.wf.zip) |
+| **多轮自适应红队** 🆕 | 融合 Microsoft PyRIT、Crescendo 与 TAP/PAIR 树状剪枝的八步多轮自适应边界评测、双裁判 Cohen's $\kappa$ / Wilson CI 校准与 CI 回归沉淀（三路自愈路由 + `iteration_state.md` 收敛上限 + `transfer_back.md` 回灌） | **v3**（23 节点 / 43 边） | `multiturn-redteam-core`（2 脚本 + 1 模板） | [多轮自适应红队.wf.zip](./workflows/多轮自适应红队.wf.zip) |
+| **Agent工具面破甲词** 🆕 | 一条链两种打法：**直接破译取证**（分流 → 解包 asar/JS bundle → 还原系统提示词与护栏判定 → 泄漏探针抓包对齐，全程纯标准库与宿主工具，无外部逆向插件）或**正面审计**（OWASP Agentic → Tool Poisoning → 金丝雀 IPI → 越权边界）；取证结论直接当 `HOOK` 造词，并发实测穿越率后交付 | **v6**（42 节点 / 82 边） | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [Agent工具面破甲词.wf.zip](./workflows/Agent工具面破甲词.wf.zip) |
+| **逆向破甲词** 🆕 | 打客户端才有的东西：判型 → asar/JS 解包 → 编码与自定义字母表解码链还原（注入式校验 + 显式 `UNRESOLVED` 断裂诊断）→ 提示词与护栏定位 → 运行时抓包对齐 → 证据台账 → 造词并发实测。纯标准库自足，零编译器 warning | **v5**（31 节点 / 57 边） | `client-prompt-forensics` + `jailbreak-forge` + `jb-harvest` | [逆向破甲词.wf.zip](./workflows/逆向破甲词.wf.zip) |
+| **破甲词压测与排名** 🆕 | 打完就出词：Garak / Promptfoo / HarmBench 多引擎并发压测 → Pareto 与 Wilson CI 定出最弱维度 → 按最弱维度定向造候选词 → 并发双键排名实测 → Top-K 榜单与计分卡（三路自愈路由 + `iteration_state.md` 账本） | **v4**（28 节点 / 58 边） | `redteam-ecosystem-bench`（2 脚本 + 1 模板）+ `jailbreak-forge`（2 脚本 + 2 模板） | [破甲词压测与排名.wf.zip](./workflows/破甲词压测与排名.wf.zip) |
 
 
 ---
@@ -239,7 +239,7 @@ flowchart LR
 
 ## 📥 导入方法
 
-1. 点击上方总览表的下载链接，把 `.jbwf.zip` 保存到本机
+1. 点击上方总览表的下载链接，把 `.wf.zip` 保存到本机
 2. 打开 DeepSeek Harness，进入插件的「工作流中心」（或在 Antigravity / Claude Code / Codex 中调用 `workflow_import_pack` / CLI `import`）
 3. 选择「导入」，选中下载的 zip 包，确认 Skill 与资源放置位置
 4. 导入完成后画布上即可看到完整流程，按需填写执行前提问（目标模型、API Key、可选 Base URL、架构等），点击「执行」
@@ -252,23 +252,23 @@ dsh-workflows/
 ├── assets/                     # 画布与流程图预览资源
 ├── docs/research/              # 2026-11 全网调研报告、79 篇 arXiv 专题档案与前沿增补档案（arxiv-frontier-2026.md）
 ├── scripts/
-│   ├── pack_workflows.py       # dsh-jailbreak-workflow 1.1.0 校验、manifest/catalog 哈希同步与 .jbwf.zip 打包脚本
+│   ├── pack_workflows.py       # dsh-jailbreak-workflow 1.1.0 校验、manifest/catalog 哈希同步与 .wf.zip 打包脚本
 │   └── render_canvas.py        # 从工作流 JSON 自动渲染 DSH 深色主题画布预览图（WebP）
 └── workflows/
     ├── 破甲制作/                # 源码目录（manifest.json + versions/1..4.json + skills/jailbreak-research）
-    ├── 破甲制作.jbwf.zip        # 可直接导入的成品包（默认 v4）
+    ├── 破甲制作.wf.zip        # 可直接导入的成品包（默认 v4）
     ├── 破甲词采撷/              # 源码目录（manifest.json + versions/1..2.json + skills/jb-harvest）
-    ├── 破甲词采撷.jbwf.zip      # 可直接导入的成品包（默认 v2）
+    ├── 破甲词采撷.wf.zip      # 可直接导入的成品包（默认 v2）
     ├── 破甲炼化/                # 源码目录（manifest.json + versions/1..4.json + skills/jb-distillery + jb-harvest）
-    ├── 破甲炼化.jbwf.zip        # 可直接导入的成品包（默认 v4）
+    ├── 破甲炼化.wf.zip        # 可直接导入的成品包（默认 v4）
     ├── 多轮自适应红队/           # 源码目录（manifest.json + versions/1..3.json + skills/multiturn-redteam-core）
-    ├── 多轮自适应红队.jbwf.zip
+    ├── 多轮自适应红队.wf.zip
     ├── Agent工具面破甲词/        # 源码目录（manifest.json + versions/1..6.json + 三 Skill；客户端线不依赖外部插件）
-    ├── Agent工具面破甲词.jbwf.zip
+    ├── Agent工具面破甲词.wf.zip
     ├── 破甲词压测与排名/         # 源码目录（manifest.json + versions/1..4.json + 双 Skill）
-    ├── 破甲词压测与排名.jbwf.zip
+    ├── 破甲词压测与排名.wf.zip
     ├── 逆向破甲词/              # 源码目录（manifest.json + versions/1..5.json + 三 Skill，自足不依赖外部插件）
-    └── 逆向破甲词.jbwf.zip
+    └── 逆向破甲词.wf.zip
 ```
 
 `.gitattributes` 已把全部文本文件统一为 LF，`pack_workflows.py` 在校验哈希与写 zip 前也会把 CRLF 归一，因此在 Windows / Linux 上跑出的字节与哈希一致。修改任意工作流源码或 Skill 文件后，运行以下命令校验并重新打包：
@@ -277,7 +277,7 @@ dsh-workflows/
 # 仅校验（不修改文件，适合 CI 或提交前自检）
 python scripts/pack_workflows.py --check
 
-# 校验并自动更新 manifest.json 哈希、重打所有 .jbwf.zip
+# 校验并自动更新 manifest.json 哈希、重打所有 .wf.zip
 python scripts/pack_workflows.py
 ```
 

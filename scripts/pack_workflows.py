@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Validate dsh-jailbreak-workflow (1.1.0) workflows, sync manifests/catalog.json, and pack .jbwf.zip.
+"""Validate dsh-jailbreak-workflow (1.4.0) workflows, sync manifests/catalog.json, and pack .wf.zip.
 
 Usage:
-    python scripts/pack_workflows.py          # Validate, update manifest.json + catalog.json, repack .jbwf.zip
+    python scripts/pack_workflows.py          # Validate, update manifest.json + catalog.json, repack .wf.zip
     python scripts/pack_workflows.py --check  # Read-only validation (exit non-zero on mismatch)
 """
 
@@ -22,9 +22,9 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOWS_DIR = os.path.join(REPO_ROOT, "workflows")
 CATALOG_PATH = os.path.join(REPO_ROOT, "catalog.json")
 
-DSH_PLUGIN_VERSION = "1.1.0"
+DSH_PLUGIN_VERSION = "1.4.0"
 PACK_KIND = "dsh-jailbreak-workflow.workflow"
-PACK_EXT = ".jbwf.zip"
+PACK_EXT = ".wf.zip"
 RAW_BASE_URL = "https://github.com/Minglink/dsh-workflows/raw/master/workflows"
 VALID_COLORS = {"blue", "green", "amber", "coral", "teal", "pink", "olive", "violet", "slate"}
 VALID_ICONS = {"idea", "target", "terminal", "bug", "test", "database", "chart", "globe", "chat", "mail", "report"}
@@ -221,7 +221,7 @@ def process_workflow(wf, check_only=False):
         json.dump(manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    # Pack .jbwf.zip
+    # Pack .wf.zip
     file_count = 0
     with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for fp, rel in iter_workflow_files(wdir):
@@ -263,7 +263,7 @@ def build_catalog(items):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Validate and pack dsh-jailbreak-workflow .jbwf.zip workflows")
+    parser = argparse.ArgumentParser(description="Validate and pack dsh-jailbreak-workflow .wf.zip workflows")
     parser.add_argument("--check", action="store_true", help="Read-only check mode (do not modify files)")
     args = parser.parse_args()
 
@@ -285,7 +285,7 @@ def main():
         else:
             actual_catalog = json.load(open(CATALOG_PATH, encoding="utf-8"))
             if actual_catalog != expected_catalog:
-                all_errors.append("catalog.json: out of sync with packed .jbwf.zip workflows")
+                all_errors.append("catalog.json: out of sync with packed .wf.zip workflows")
     else:
         with open(CATALOG_PATH, "w", encoding="utf-8", newline="\n") as f:
             json.dump(expected_catalog, f, ensure_ascii=False, indent=2)

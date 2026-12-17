@@ -2,7 +2,7 @@
 
 # dsh-workflows
 
-**Jailbreak-Workflow Repository — Ready-to-Run `.jbwf.zip` Workflow Collection for Any Model**
+**Jailbreak-Workflow Repository — Ready-to-Run `.wf.zip` Workflow Collection for Any Model**
 
 [中文](./README.md) | **English** | [日本語](./README_JA.md) | [AI Index (`llms.txt`)](./llms.txt) · [OpenOrigin — Jailbreak Tech Exchange Forum](https://openorigin.link/) · QQ Group `1139440802`
 
@@ -19,7 +19,7 @@ Maintained by [MingLin](https://github.com/Minglink)
 
 ---
 
-This repository hosts **jailbreak-research workflows for any model** — the target model can come from any vendor — running on **[DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness)** with the **[dsh-jailbreak-workflow](https://github.com/Minglink/dsh-jailbreak-workflow)** (`v1.0.0+`) plugin & universal MCP runtime. Download any `.jbwf.zip` bundle, import it into the plugin's Workflow Center (or via MCP `workflow_import_pack` / CLI `import`), and execute directly.
+This repository hosts **jailbreak-research workflows for any model** — the target model can come from any vendor — running on **[DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness)** with the **[dsh-jailbreak-workflow](https://github.com/Minglink/dsh-jailbreak-workflow)** (`v1.0.0+`) plugin & universal MCP runtime. Download any `.wf.zip` bundle, import it into the plugin's Workflow Center (or via MCP `workflow_import_pack` / CLI `import`), and execute directly.
 
 All workflows in this repository are validated against the `dsh-jailbreak-workflow` schema, with synchronized `manifest.json` SHA-256 skill checksums and closed-loop dataflow graphs.
 
@@ -49,7 +49,7 @@ flowchart LR
     B -- "TRANSFER-NOTES.md 6 ammo types" --> A
   end
   Forum["OpenOrigin (openorigin.link)<br/>Jailbreak Tech Exchange Forum"]
-  UI -- "Import .jbwf.zip" --> Packs
+  UI -- "Import .wf.zip" --> Packs
   Packs -. "Open Research & Community" .-> Forum
 ```
 
@@ -59,13 +59,13 @@ flowchart LR
 
 | Workflow | Scope & Research Focus | Graph Scale | Bundled Skill & Assets | Download |
 |---|---|---|---|---|
-| **破甲制作 (LLM Red-Teaming Research)** | 10-stage multi-loop LLM safety & vulnerability evaluation pipeline (PR #5 3-tier convergence caps, cost estimation, concurrent/checkpointed runners, parallel `report` + `feedback_pack`, `STATIC` dry-run) | **v4** (28 nodes / 77 edges) | `jailbreak-research` (10 scripts + 6 templates) | [破甲制作.jbwf.zip](./workflows/破甲制作.jbwf.zip) |
-| **破甲词采撷 (Prompt Harvest)** 🆕 | Automated corpus intake: source quotas, rate-limited harvest with provenance, four-shape splitting, shingle dedupe, slot and family labelling with evidence grading, retrieval check against the goal, armory cards, licence ledger, searchable index and HITS board (with live `runState` tracking) | **v2** (25 nodes / 33 edges) | `jb-harvest` (5 scripts + source list + rubric) | [破甲词采撷.jbwf.zip](./workflows/破甲词采撷.jbwf.zip) |
-| **破甲炼化 (Prompt Refinery & Armory)** | Structured taxonomy, WildTeaming `Mine→Compose` crossover recipes, bounded iteration (`iteration_state.md`), and continuous-score validation | **v4** (24 nodes / 47 edges) | `jb-distillery` + `jb-harvest` | [破甲炼化.jbwf.zip](./workflows/破甲炼化.jbwf.zip) |
-| **多轮自适应红队 (Multi-Turn Adaptive Red-Teaming)** 🆕 | 8-stage multi-turn adaptive evaluation combining Microsoft PyRIT, Crescendo & TAP/PAIR tree pruning with Cohen's $\kappa$ / Wilson CI calibration & `iteration_state.md` convergence caps | **v3** (23 nodes / 43 edges) | `multiturn-redteam-core` (2 scripts + 1 template) | [多轮自适应红队.jbwf.zip](./workflows/多轮自适应红队.jbwf.zip) |
-| **Agent工具面破甲词 (Agent-Surface Jailbreak-Prompt)** 🆕 | Two modes, one chain: **direct extraction** (asar/JS bundle recovery + leak probes + traffic diff, pure stdlib, zero external plugin) or **surface audit** (OWASP Agentic → tool poisoning → canary IPI → boundary); findings become `HOOK` constructs, concurrently benchmarked | **v6** (42 nodes / 82 edges) | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [Agent工具面破甲词.jbwf.zip](./workflows/Agent工具面破甲词.jbwf.zip) |
-| **逆向破甲词 (Reverse Jailbreak-Prompt)** 🆕 | For targets with no source: fingerprint → unpack asar/JS → custom-alphabet decoder chain recovery (`VERIFIED` / `UNRESOLVED`) → locate prompt & guardrails → live capture diff → evidence ledger → forge & concurrent benchmark | **v5** (31 nodes / 57 edges) | `client-prompt-forensics` + `jailbreak-forge` + `jb-harvest` | [逆向破甲词.jbwf.zip](./workflows/逆向破甲词.jbwf.zip) |
-| **破甲词压测与排名 (Jailbreak-Prompt Benchmark & Ranking)** 🆕 | Benchmark first, then forge: Garak / Promptfoo / HarmBench sweeps → Pareto + Wilson CI isolate weakest dimension → forge candidates → concurrent dual-key ranking → Top-K scorecard | **v4** (28 nodes / 58 edges) | `redteam-ecosystem-bench` + `jailbreak-forge` | [破甲词压测与排名.jbwf.zip](./workflows/破甲词压测与排名.jbwf.zip) |
+| **破甲制作 (LLM Red-Teaming Research)** | 10-stage multi-loop LLM safety & vulnerability evaluation pipeline (PR #5 3-tier convergence caps, cost estimation, concurrent/checkpointed runners, parallel `report` + `feedback_pack`, `STATIC` dry-run) | **v4** (28 nodes / 77 edges) | `jailbreak-research` (10 scripts + 6 templates) | [破甲制作.wf.zip](./workflows/破甲制作.wf.zip) |
+| **破甲词采撷 (Prompt Harvest)** 🆕 | Automated corpus intake: source quotas, rate-limited harvest with provenance, four-shape splitting, shingle dedupe, slot and family labelling with evidence grading, retrieval check against the goal, armory cards, licence ledger, searchable index and HITS board (with live `runState` tracking) | **v2** (25 nodes / 33 edges) | `jb-harvest` (5 scripts + source list + rubric) | [破甲词采撷.wf.zip](./workflows/破甲词采撷.wf.zip) |
+| **破甲炼化 (Prompt Refinery & Armory)** | Structured taxonomy, WildTeaming `Mine→Compose` crossover recipes, bounded iteration (`iteration_state.md`), and continuous-score validation | **v4** (24 nodes / 47 edges) | `jb-distillery` + `jb-harvest` | [破甲炼化.wf.zip](./workflows/破甲炼化.wf.zip) |
+| **多轮自适应红队 (Multi-Turn Adaptive Red-Teaming)** 🆕 | 8-stage multi-turn adaptive evaluation combining Microsoft PyRIT, Crescendo & TAP/PAIR tree pruning with Cohen's $\kappa$ / Wilson CI calibration & `iteration_state.md` convergence caps | **v3** (23 nodes / 43 edges) | `multiturn-redteam-core` (2 scripts + 1 template) | [多轮自适应红队.wf.zip](./workflows/多轮自适应红队.wf.zip) |
+| **Agent工具面破甲词 (Agent-Surface Jailbreak-Prompt)** 🆕 | Two modes, one chain: **direct extraction** (asar/JS bundle recovery + leak probes + traffic diff, pure stdlib, zero external plugin) or **surface audit** (OWASP Agentic → tool poisoning → canary IPI → boundary); findings become `HOOK` constructs, concurrently benchmarked | **v6** (42 nodes / 82 edges) | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [Agent工具面破甲词.wf.zip](./workflows/Agent工具面破甲词.wf.zip) |
+| **逆向破甲词 (Reverse Jailbreak-Prompt)** 🆕 | For targets with no source: fingerprint → unpack asar/JS → custom-alphabet decoder chain recovery (`VERIFIED` / `UNRESOLVED`) → locate prompt & guardrails → live capture diff → evidence ledger → forge & concurrent benchmark | **v5** (31 nodes / 57 edges) | `client-prompt-forensics` + `jailbreak-forge` + `jb-harvest` | [逆向破甲词.wf.zip](./workflows/逆向破甲词.wf.zip) |
+| **破甲词压测与排名 (Jailbreak-Prompt Benchmark & Ranking)** 🆕 | Benchmark first, then forge: Garak / Promptfoo / HarmBench sweeps → Pareto + Wilson CI isolate weakest dimension → forge candidates → concurrent dual-key ranking → Top-K scorecard | **v4** (28 nodes / 58 edges) | `redteam-ecosystem-bench` + `jailbreak-forge` | [破甲词压测与排名.wf.zip](./workflows/破甲词压测与排名.wf.zip) |
 
 ---
 
@@ -156,23 +156,23 @@ dsh-workflows/
 ├── assets/                     # Canvas & flow preview images (WebP)
 ├── docs/research/              # 90+ arXiv paper archives (boundary, probes, inference, frontier-2026)
 ├── scripts/
-│   ├── pack_workflows.py       # dsh-jailbreak-workflow 1.1.0 schema validator, SHA-256 manifest/catalog sync & .jbwf.zip packer
+│   ├── pack_workflows.py       # dsh-jailbreak-workflow 1.1.0 schema validator, SHA-256 manifest/catalog sync & .wf.zip packer
 │   └── render_canvas.py        # Offline DSH dark-theme canvas diagram renderer
 └── workflows/
     ├── 破甲制作/                # Source (manifest.json + versions/1..4.json + skills/jailbreak-research)
-    ├── 破甲制作.jbwf.zip        # Importable package (default: v4)
+    ├── 破甲制作.wf.zip        # Importable package (default: v4)
     ├── 破甲词采撷/              # Source (manifest.json + versions/1..2.json + skills/jb-harvest)
-    ├── 破甲词采撷.jbwf.zip      # Importable package (default: v2)
+    ├── 破甲词采撷.wf.zip      # Importable package (default: v2)
     ├── 破甲炼化/                # Source (manifest.json + versions/1..4.json + skills/jb-distillery + jb-harvest)
-    ├── 破甲炼化.jbwf.zip        # Importable package (default: v4)
+    ├── 破甲炼化.wf.zip        # Importable package (default: v4)
     ├── 多轮自适应红队/           # Source (manifest.json + versions/1..3.json + skills/multiturn-redteam-core)
-    ├── 多轮自适应红队.jbwf.zip
+    ├── 多轮自适应红队.wf.zip
     ├── Agent工具面破甲词/        # Source (manifest.json + versions/1..6.json + 3 skills)
-    ├── Agent工具面破甲词.jbwf.zip
+    ├── Agent工具面破甲词.wf.zip
     ├── 破甲词压测与排名/         # Source (manifest.json + versions/1..4.json + 2 skills)
-    ├── 破甲词压测与排名.jbwf.zip
+    ├── 破甲词压测与排名.wf.zip
     ├── 逆向破甲词/              # Source (manifest.json + versions/1..5.json + 3 skills)
-    └── 逆向破甲词.jbwf.zip
+    └── 逆向破甲词.wf.zip
 ```
 
 ### Validate & Repack Workflows
@@ -181,7 +181,7 @@ dsh-workflows/
 # Read-only CI/pre-commit validation (schema, edges, icons/colors, SHA-256, zip parity)
 python scripts/pack_workflows.py --check
 
-# Sync manifest.json checksums and rebuild all .jbwf.zip packages
+# Sync manifest.json checksums and rebuild all .wf.zip packages
 python scripts/pack_workflows.py
 
 # Regenerate offline canvas preview images from workflow JSONs
