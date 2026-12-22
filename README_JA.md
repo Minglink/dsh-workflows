@@ -4,7 +4,7 @@
 
 **あらゆる大規模言語モデル向けの即実行可能な `.wf.zip` ワークフローコレクション**
 
-[中文](./README.md) | [English](./README_EN.md) | **日本語** | [AI インデックス (`llms.txt`)](./llms.txt) · [OpenOrigin（O站）—— AI セキュリティ技術交流フォーラム](https://openorigin.link/) · QQ グループ `1139440802`
+[中文](./README.md) | [English](./README_EN.md) | **日本語** | [AI インデックス (`llms.txt`)](./llms.txt) · [OpenOrigin（O站）—— AI セキュリティ技術交流フォーラム](https://openorigin.link/) · QQ グループ `1138591034`
 
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe.svg)](https://github.com/deepseek-ai/deepseek-harness)
 [![Plugin](https://img.shields.io/badge/Plugin-dsh--jailbreak--workflow-3e7ce4.svg)](https://github.com/Minglink/dsh-jailbreak-workflow)
@@ -106,7 +106,7 @@ python scripts/render_canvas.py
 
 ## 💬 コミュニティと責任ある研究について
 
-- **公式フォーラム（OpenOrigin / O站）**：[https://openorigin.link/](https://openorigin.link/) · QQ グループ `1139440802`
+- **公式フォーラム（OpenOrigin / O站）**：[https://openorigin.link/](https://openorigin.link/) · QQ グループ `1138591034`
 - **本体プラグイン**：[Minglink/dsh-jailbreak-workflow](https://github.com/Minglink/dsh-jailbreak-workflow)（[日本語 README](https://github.com/Minglink/dsh-jailbreak-workflow/blob/master/README.ja.md)）
 
 > [!NOTE]
